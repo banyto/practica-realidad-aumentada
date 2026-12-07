@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modelo 3D en realidad aumentada</title>
+
+    <title>Practica Final de Realidad Aumentada</title>
 
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
@@ -14,21 +15,56 @@
 
     <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
 
+        <!-- Cargar el modelo 3D -->
         <a-assets>
             <a-asset-item id="miModelo" src="modelo.glb"></a-asset-item>
         </a-assets>
 
+        <!-- Primer marcador: Hiro -->
         <a-marker preset="hiro">
 
+            <!-- Modelo 3D -->
             <a-entity
                 gltf-model="#miModelo"
-                scale="3 3 3"
+                scale="10 10 10"
                 position="0 0 0"
                 rotation="0 0 0">
             </a-entity>
 
+            <!-- Texto flotante -->
+            <a-text
+                value="Mi primera AR!"
+                align="center"
+                color="#FFFFFF"
+                position="0 1.5 0"
+                scale="2 2 2">
+            </a-text>
+
         </a-marker>
 
+        <!-- Segundo marcador: Kanji -->
+        <a-marker preset="kanji">
+
+            <!-- Cubo azul animado -->
+            <a-box
+                position="0 0.5 0"
+                rotation="0 45 0"
+                color="#2196F3"
+                animation="property: rotation; to: 0 405 0; dur: 4000; loop: true; easing: linear">
+            </a-box>
+
+            <!-- Texto del segundo marcador -->
+            <a-text
+                value="Cubo animado"
+                align="center"
+                color="#FFFFFF"
+                position="0 1.5 0"
+                scale="2 2 2">
+            </a-text>
+
+        </a-marker>
+
+        <!-- Camara -->
         <a-entity camera></a-entity>
 
     </a-scene>
