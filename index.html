@@ -43,25 +43,24 @@
         </a-marker>
 
         <!-- Segundo marcador: Kanji -->
-        <a-marker preset="kanji">
+<a-marker preset="kanji">
 
-            <!-- Cubo azul animado -->
-            <a-box
-                position="0 0.5 0"
-                rotation="0 45 0"
-                color="#E91E63"
-            </a-box>
+    <a-box
+        position="0 0.5 0"
+        rotation="0 45 0"
+        color="#2196F3"
+        animation="property: rotation; to: 0 405 0; dur: 4000; loop: true; easing: linear">
+    </a-box>
 
-            <!-- Texto del segundo marcador -->
-            <a-text
-                value="Cubo animado"
-                align="left"
-                color="#FFFFFF"
-                position="0 1.5 0"
-                scale="2 2 2">
-            </a-text>
+    <a-text
+        value="Cubo animado"
+        align="center"
+        color="#FFFFFF"
+        position="0 1.5 0"
+        scale="2 2 2">
+    </a-text>
 
-        </a-marker>
+</a-marker>
 
         <!-- Camara -->
         <a-entity camera></a-entity>
